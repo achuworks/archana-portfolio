@@ -44,6 +44,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // Trigger once on load
     revealOnScroll();
 
+    // Mobile Navigation Toggle
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const links = document.querySelectorAll('.nav-links li');
+
+    if (hamburger && navLinks) {
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+    }
+
     // Mouse Parallax for Hero Grahic (Optional subtle effect)
     document.addEventListener('mousemove', (e) => {
         const circle = document.querySelector('.circle-gradient');
@@ -52,6 +72,16 @@ document.addEventListener('DOMContentLoaded', () => {
             const y = e.clientY / window.innerHeight;
 
             circle.style.transform = `translateY(-50%) translate(${x * 20}px, ${y * 20}px)`;
+        }
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (navLinks.classList.contains('active') &&
+            !navLinks.contains(e.target) &&
+            !hamburger.contains(e.target)) {
+            navLinks.classList.remove('active');
+            hamburger.classList.remove('active');
         }
     });
 });
